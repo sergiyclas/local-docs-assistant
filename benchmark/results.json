@@ -1,0 +1,628 @@
+{
+  "hardware": {
+    "os": "Windows 11",
+    "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "cores": "8",
+    "ram_gb": "23.7"
+  },
+  "documents": [
+    "aerotherm-t7-user-manual.pdf",
+    "data-retention-policy.txt",
+    "employee-leave-policy.md",
+    "lfp-cycle-life-technical-note.pdf",
+    "residential-lease-agreement.pdf"
+  ],
+  "questions": 14,
+  "max_score": 2,
+  "duration_s": 332.2,
+  "models": [
+    {
+      "model": "llama3.2:3b",
+      "vram_mb": 2622.9,
+      "runtime_ram_mb": 1381.5,
+      "avg_ttft_ms": 3167.9,
+      "avg_total_ms": 4038.1,
+      "avg_tokens_per_second": 67.74,
+      "avg_score": 2.0,
+      "score_percent": 100.0,
+      "answers": [
+        {
+          "id": "lease-notice",
+          "question": "How much notice must be given to terminate the lease?",
+          "answer": "The Tenant may terminate this Agreement with sixty (60) days' written notice, while the Landlord may terminate it with fourteen (14) days' notice if rent remains unpaid for more than thirty (30) days. [1] The initial term of the Agreement is twelve (12) months, and after that, it continues on a month-to-month basis unless either party terminates it in accordance with Section 12. [2]\n\nThe Landlord may terminate the lease with fourteen (14) days' notice if rent remains unpaid for more than thirty (30) days or if the Tenant materially breaches Section 6 or Section 11.",
+          "score": 2,
+          "ttft_ms": 3231.7,
+          "total_ms": 4960.8,
+          "tokens_per_second": 74.61,
+          "output_tokens": 129
+        },
+        {
+          "id": "lease-rent",
+          "question": "What is the monthly rent and when is it due?",
+          "answer": "The monthly rent is $1,450 USD, payable in advance on the first day of each calendar month. [1] Payment must be made by bank transfer to the account nominated by the Landlord. Rent paid in cash is not accepted. [2]",
+          "score": 2,
+          "ttft_ms": 3179.0,
+          "total_ms": 3931.2,
+          "tokens_per_second": 70.46,
+          "output_tokens": 53
+        },
+        {
+          "id": "lease-deposit",
+          "question": "How large is the security deposit?",
+          "answer": "The security deposit is equal to two (2) months' rent. [1]",
+          "score": 2,
+          "ttft_ms": 3093.3,
+          "total_ms": 3394.2,
+          "tokens_per_second": 59.82,
+          "output_tokens": 18
+        },
+        {
+          "id": "lease-pets",
+          "question": "Are pets allowed, how many, and what does keeping one cost?",
+          "answer": "Pets are permitted with prior written consent from the Landlord. No more than two (2) animals may be kept on the Premises. A non-refundable pet fee of $300 USD per animal applies.\n\n[1]",
+          "score": 2,
+          "ttft_ms": 3065.3,
+          "total_ms": 3729.9,
+          "tokens_per_second": 70.71,
+          "output_tokens": 47
+        },
+        {
+          "id": "manual-temperature",
+          "question": "What is the operating temperature range of the thermostat?",
+          "answer": "The operating temperature range of the T7 Smart Thermostat is 0 C to 45 C (32 F to 113 F). [3] This means that the device can operate within this range without any issues. The storage temperature range is -20 C to 60 C, but it's not recommended for storing the unit.",
+          "score": 2,
+          "ttft_ms": 3200.3,
+          "total_ms": 4258.9,
+          "tokens_per_second": 64.23,
+          "output_tokens": 68
+        },
+        {
+          "id": "manual-wifi",
+          "question": "Which Wi-Fi bands does the thermostat support?",
+          "answer": "The aerotherm T7 Smart Thermostat supports only the 2.4 GHz band, with Bluetooth Low Energy 5.0 used for initial setup. It does not support the 5 GHz band. [1]",
+          "score": 2,
+          "ttft_ms": 3346.7,
+          "total_ms": 4078.1,
+          "tokens_per_second": 62.89,
+          "output_tokens": 46
+        },
+        {
+          "id": "manual-reset",
+          "question": "How do I perform a factory reset on the thermostat?",
+          "answer": "To restore the factory settings, press and hold the Menu button for ten (10) seconds until the screen turns red, then confirm with Reset [1]. This will erase the schedule, Wi-Fi credentials, and paired accounts. A factory reset does not affect the installed firmware version [1].",
+          "score": 2,
+          "ttft_ms": 2999.0,
+          "total_ms": 3787.4,
+          "tokens_per_second": 74.84,
+          "output_tokens": 59
+        },
+        {
+          "id": "manual-warranty",
+          "question": "How long is the warranty on the thermostat?",
+          "answer": "The T7 carries a three (3) year limited warranty from the date of purchase, covering defects in materials and workmanship. The warranty does not cover damage caused by incorrect installation, liquid ingress, power surges, or use outside the stated operating range. Warranty claims require the original proof of purchase.",
+          "score": 2,
+          "ttft_ms": 3252.0,
+          "total_ms": 4226.8,
+          "tokens_per_second": 63.6,
+          "output_tokens": 62
+        },
+        {
+          "id": "leave-vacation",
+          "question": "How many annual leave days are granted, and how many can be carried over?",
+          "answer": "Permanent employees are granted **25 working days** of paid annual leave per calendar year. Up to **5 unused days** may be carried over into the following year. Carried-over days expire on 31 March; days that remain unused after that date are forfeited and are not paid out, except where local law requires otherwise.",
+          "score": 2,
+          "ttft_ms": 3388.4,
+          "total_ms": 4448.2,
+          "tokens_per_second": 63.22,
+          "output_tokens": 67
+        },
+        {
+          "id": "leave-parental",
+          "question": "How long is parental leave for the primary caregiver?",
+          "answer": "The primary caregiver is entitled to 16 weeks of fully paid leave, which may begin up to 4 weeks before the expected date of birth or placement. [1] This period can be taken within a year after the event. The employee returning from parental leave may request a phased return at 60% of contracted hours for the first 4 weeks back at work.",
+          "score": 2,
+          "ttft_ms": 3129.3,
+          "total_ms": 4188.4,
+          "tokens_per_second": 70.81,
+          "output_tokens": 75
+        },
+        {
+          "id": "retention-logs",
+          "question": "How long are application logs kept?",
+          "answer": "Application logs are kept for 90 days. [1] (data-retention-policy.txt) states that \"Application logs ................... 90 days\".",
+          "score": 2,
+          "ttft_ms": 3091.6,
+          "total_ms": 3551.0,
+          "tokens_per_second": 67.48,
+          "output_tokens": 31
+        },
+        {
+          "id": "retention-encryption",
+          "question": "Which encryption is used for data at rest?",
+          "answer": "Data at rest is encrypted with AES-256. [1] Encryption keys are rotated every 12 months and are held in a managed key service separate from the data stores. This ensures that even if an unauthorized party gains access to the data, they will not be able to decrypt it without the encryption key.",
+          "score": 2,
+          "ttft_ms": 3157.7,
+          "total_ms": 4039.9,
+          "tokens_per_second": 71.41,
+          "output_tokens": 63
+        },
+        {
+          "id": "research-retention",
+          "question": "What capacity did the cells retain after 2000 cycles at a 1C charge rate?",
+          "answer": "The cells retained 92% of their initial capacity after 2,000 cycles at a 1C charge rate. [1] This result indicates that the cells performed well under this condition, with minimal degradation. The comparison to the 2C group, which retained only 84% of its capacity, highlights the importance of maintaining a consistent charge rate.",
+          "score": 2,
+          "ttft_ms": 3153.3,
+          "total_ms": 4291.0,
+          "tokens_per_second": 64.16,
+          "output_tokens": 73
+        },
+        {
+          "id": "research-energy",
+          "question": "What is the specific energy of the tested cells?",
+          "answer": "The specific energy of the tested cells is 165 Wh/kg [2]. This value was provided in the Cell Specification section of the document. The manufacturer rates them for a specific energy of this amount.",
+          "score": 2,
+          "ttft_ms": 3063.4,
+          "total_ms": 3648.1,
+          "tokens_per_second": 70.13,
+          "output_tokens": 41
+        }
+      ]
+    },
+    {
+      "model": "phi3.5:3.8b",
+      "vram_mb": 3813.8,
+      "runtime_ram_mb": 1102.7,
+      "avg_ttft_ms": 3085.7,
+      "avg_total_ms": 4472.0,
+      "avg_tokens_per_second": 60.35,
+      "avg_score": 1.86,
+      "score_percent": 92.9,
+      "answers": [
+        {
+          "id": "lease-notice",
+          "question": "How much notice must be given to terminate the lease?",
+          "answer": "According to the Residential Lease Agreement (page 2), either party may give sixty (60) days' written notice by registered post or email for termination. [1] I could not find this information regarding specific public holidays in your documents, as it pertains only to work-related leave policies outlined on a different document ([5]).",
+          "score": 2,
+          "ttft_ms": 3237.8,
+          "total_ms": 4604.3,
+          "tokens_per_second": 61.47,
+          "output_tokens": 84
+        },
+        {
+          "id": "lease-rent",
+          "question": "What is the monthly rent and when is it due?",
+          "answer": "The monthly rent for the residential unit is $1,450 USD (context [2]), payable in advance on the first day of each calendar month.\n\nReference: [2] (residential-lease-agreement.pdf, page 1)",
+          "score": 2,
+          "ttft_ms": 3137.2,
+          "total_ms": 4156.9,
+          "tokens_per_second": 59.82,
+          "output_tokens": 61
+        },
+        {
+          "id": "lease-deposit",
+          "question": "How large is the security deposit?",
+          "answer": "The security deposit must be equal to two (2) months' rent, which can be found in point [1] on page 1 of the residential-lease agreement document. The exact amount would depend on the monthly rent value set forth within that same context. Since I don\u2019t have access to external documents or their specific figures beyond these references, you will need to refer directly to your lease agreement for this information.\n\nI could not find this in your documents: an explicit numerical figure representing two months' worth of rent as the security deposit amount is provided only conceptually and would require direct reference from within the actual document itself or its figures which I do not have access to beyond these references.",
+          "score": 2,
+          "ttft_ms": 2994.3,
+          "total_ms": 5444.9,
+          "tokens_per_second": 60.39,
+          "output_tokens": 148
+        },
+        {
+          "id": "lease-pets",
+          "question": "Are pets allowed, how many, and what does keeping one cost?",
+          "answer": "Pets are permitted on the Premises with prior written consent of the Landlord; however, a non-refundable pet fee of 300 USD per animal applies. No more than two animals may be kept [1]. The Tenant is responsible for any damage or nuisance caused by an animal regardless of consent granted [2].\n\n\nI could not find specific information on the cost associated with damages in your documents, but pet-related fees are clearly stated as 300 USD per non-refundable fee.",
+          "score": 2,
+          "ttft_ms": 3254.3,
+          "total_ms": 5127.8,
+          "tokens_per_second": 62.98,
+          "output_tokens": 118
+        },
+        {
+          "id": "manual-temperature",
+          "question": "What is the operating temperature range of the thermostat?",
+          "answer": "According to the user manual, specifically on page [3], the AeroTherm T7 Smart Thermostat has an operating temperature range from 0 C (32 F) to 45 C (113 F). This information directly answers your question about the thermostat's operational limits.",
+          "score": 2,
+          "ttft_ms": 3261.5,
+          "total_ms": 4495.3,
+          "tokens_per_second": 55.92,
+          "output_tokens": 69
+        },
+        {
+          "id": "manual-wifi",
+          "question": "Which Wi-Fi bands does the thermostat support?",
+          "answer": "The user manual specifies that \"Wireless: Wi-Fi 802.11 b/g/n on the 2.4 GHz band only\" [1]. Therefore, it supports only the 2.4 GHz band and not the 5 GHz band for its wireless connectivity.",
+          "score": 2,
+          "ttft_ms": 2949.9,
+          "total_ms": 4087.3,
+          "tokens_per_second": 59.79,
+          "output_tokens": 68
+        },
+        {
+          "id": "manual-reset",
+          "question": "How do I perform a factory reset on the thermostat?",
+          "answer": "To perform a factory reset, press and hold the Menu button for ten seconds until the screen turns red, then confirm with Reset (Context [7]). This will erase all settings including schedules and Wi-Fi credentials.\n\nReference: Context [7] from aerotherm-t7-user-manual.pdf",
+          "score": 2,
+          "ttft_ms": 2981.6,
+          "total_ms": 4093.9,
+          "tokens_per_second": 61.14,
+          "output_tokens": 68
+        },
+        {
+          "id": "manual-warranty",
+          "question": "How long is the warranty on the thermostat?",
+          "answer": "The T7 carries a three-year limited warranty from the date of purchase, as stated in context [1]. This covers defects in materials and workmanship. (Referenced directly by Context [1])\n\n\nI could not find this information regarding encryption specifications within your documents provided ([2], [3]).",
+          "score": 2,
+          "ttft_ms": 3168.4,
+          "total_ms": 4442.8,
+          "tokens_per_second": 55.72,
+          "output_tokens": 71
+        },
+        {
+          "id": "leave-vacation",
+          "question": "How many annual leave days are granted, and how many can be carried over?",
+          "answer": "Permanent employees at Halden Systems are granted 25 working days of paid annual leave per calendar year (context [2]). Up to 5 unused sick or parental leave days may be carried over into the following year ([3] & [4]). However, any remaining unused days after March 31st expire and do not carry a payout unless required by local law.\n\nReference:\n[2], [3], [4] (employee-leave-policy.md)",
+          "score": 2,
+          "ttft_ms": 3091.8,
+          "total_ms": 4880.0,
+          "tokens_per_second": 59.83,
+          "output_tokens": 107
+        },
+        {
+          "id": "leave-parental",
+          "question": "How long is parental leave for the primary caregiver?",
+          "answer": "16 weeks, as stated in section [4] (employee-leave-policy.md). The document specifies that employees who are designated as a primary caregiver may take up to 16 fully paid weeks of leave starting up to four weeks before the expected birth or placement date.",
+          "score": 2,
+          "ttft_ms": 3013.5,
+          "total_ms": 4073.0,
+          "tokens_per_second": 59.46,
+          "output_tokens": 63
+        },
+        {
+          "id": "retention-logs",
+          "question": "How long are application logs kept?",
+          "answer": "According to the data retention policy document [1], application logs are retained for 90 days before they must be re-approved or deleted as per the established periodicity of review by the Data Protection Officer. I could not find this in your documents beyond stating that there is a specific duration mentioned, which requires referencing back to Document [1].",
+          "score": 2,
+          "ttft_ms": 3056.2,
+          "total_ms": 4266.9,
+          "tokens_per_second": 61.12,
+          "output_tokens": 74
+        },
+        {
+          "id": "retention-encryption",
+          "question": "Which encryption is used for data at rest?",
+          "answer": "AES-256 (Context from [1] and [3])\n\n\nI could not find information about the specific type of AES beyond it being mentioned as \"encryption with AES-256\" in your documents. The context provided confirms that data at rest is encrypted using this standard, but does not offer further details on its implementation or usage within Halden Systems' infrastructure.",
+          "score": 2,
+          "ttft_ms": 2967.0,
+          "total_ms": 4381.1,
+          "tokens_per_second": 60.81,
+          "output_tokens": 86
+        },
+        {
+          "id": "research-retention",
+          "question": "What capacity did the cells retain after 2000 cycles at a 1C charge rate?",
+          "answer": "According to context [1] and further supported by context [3], after 2000 cycles at a 1C charge rate, the LFP cylindrical cells retained 92% of their initial capacity. Context [2] also confirms that this group was subjected to such conditions as part of its fixed duty profile for testing purposes.",
+          "score": 2,
+          "ttft_ms": 3063.7,
+          "total_ms": 4251.3,
+          "tokens_per_second": 63.15,
+          "output_tokens": 75
+        },
+        {
+          "id": "research-energy",
+          "question": "What is the specific energy of the tested cells?",
+          "answer": "The specific energy of the tested cells, as mentioned in context [2], is 165 Wh/kg. This information can be directly extracted from the provided text without requiring further inference or external knowledge. (Referenced Context: \"[2] Fast charging...retained 84% after the same number of cycles.\")\n\n\nI could not find this in your documents.",
+          "score": 0,
+          "ttft_ms": 3022.4,
+          "total_ms": 4302.1,
+          "tokens_per_second": 63.29,
+          "output_tokens": 81
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "vram_mb": 4395.7,
+      "runtime_ram_mb": 1572.3,
+      "avg_ttft_ms": 3440.8,
+      "avg_total_ms": 4930.9,
+      "avg_tokens_per_second": 20.88,
+      "avg_score": 2.0,
+      "score_percent": 100.0,
+      "answers": [
+        {
+          "id": "lease-notice",
+          "question": "How much notice must be given to terminate the lease?",
+          "answer": "According to the document, either party must give sixty (60) days' written notice to terminate the lease [1].",
+          "score": 2,
+          "ttft_ms": 3509.1,
+          "total_ms": 4822.6,
+          "tokens_per_second": 19.79,
+          "output_tokens": 26
+        },
+        {
+          "id": "lease-rent",
+          "question": "What is the monthly rent and when is it due?",
+          "answer": "The monthly rent is 1,450 USD and must be paid in advance on the first day of each calendar month. [2]",
+          "score": 2,
+          "ttft_ms": 3364.7,
+          "total_ms": 4783.3,
+          "tokens_per_second": 21.15,
+          "output_tokens": 30
+        },
+        {
+          "id": "lease-deposit",
+          "question": "How large is the security deposit?",
+          "answer": "The Tenant shall pay a security deposit equal to two (2) months' rent before taking possession of the Premises. [1]",
+          "score": 2,
+          "ttft_ms": 3592.0,
+          "total_ms": 4848.6,
+          "tokens_per_second": 22.28,
+          "output_tokens": 28
+        },
+        {
+          "id": "lease-pets",
+          "question": "Are pets allowed, how many, and what does keeping one cost?",
+          "answer": "Yes, pets are permitted with prior written consent from the Landlord [1]. No more than two animals may be kept on the premises, and there is a non-refundable pet fee of 300 USD per animal [1].",
+          "score": 2,
+          "ttft_ms": 3473.7,
+          "total_ms": 5902.0,
+          "tokens_per_second": 20.59,
+          "output_tokens": 50
+        },
+        {
+          "id": "manual-temperature",
+          "question": "What is the operating temperature range of the thermostat?",
+          "answer": "The operating temperature range of the thermostat is 0\u00b0C to 45\u00b0C (32\u00b0F to 113\u00b0F) [3].",
+          "score": 2,
+          "ttft_ms": 3553.7,
+          "total_ms": 5318.1,
+          "tokens_per_second": 17.57,
+          "output_tokens": 31
+        },
+        {
+          "id": "manual-wifi",
+          "question": "Which Wi-Fi bands does the thermostat support?",
+          "answer": "The thermostat supports only the 2.4 GHz band for Wi-Fi [1].",
+          "score": 2,
+          "ttft_ms": 3556.5,
+          "total_ms": 4459.7,
+          "tokens_per_second": 19.93,
+          "output_tokens": 18
+        },
+        {
+          "id": "manual-reset",
+          "question": "How do I perform a factory reset on the thermostat?",
+          "answer": "To perform a factory reset, press and hold the Menu button for ten seconds until the screen turns red, then confirm with Reset. This will erase the schedule, Wi-Fi credentials, and paired accounts but not the firmware version. [1]",
+          "score": 2,
+          "ttft_ms": 3402.5,
+          "total_ms": 5652.7,
+          "tokens_per_second": 21.78,
+          "output_tokens": 49
+        },
+        {
+          "id": "manual-warranty",
+          "question": "How long is the warranty on the thermostat?",
+          "answer": "The warranty on the Aerotherm T7 lasts three years, covering defects in materials and workmanship [1].",
+          "score": 2,
+          "ttft_ms": 3389.4,
+          "total_ms": 4479.4,
+          "tokens_per_second": 22.02,
+          "output_tokens": 24
+        },
+        {
+          "id": "leave-vacation",
+          "question": "How many annual leave days are granted, and how many can be carried over?",
+          "answer": "Permanent employees are granted 25 working days of paid annual leave per calendar year, with up to 5 unused days that may be carried over into the following year before expiring on 31 March. [2]",
+          "score": 2,
+          "ttft_ms": 3484.7,
+          "total_ms": 5645.5,
+          "tokens_per_second": 21.29,
+          "output_tokens": 46
+        },
+        {
+          "id": "leave-parental",
+          "question": "How long is parental leave for the primary caregiver?",
+          "answer": "The primary caregiver is entitled to 16 weeks of fully paid leave, which may begin up to 4 weeks before the expected date of birth or placement [1].",
+          "score": 2,
+          "ttft_ms": 3434.1,
+          "total_ms": 5266.9,
+          "tokens_per_second": 19.1,
+          "output_tokens": 35
+        },
+        {
+          "id": "retention-logs",
+          "question": "How long are application logs kept?",
+          "answer": "Application logs are retained for 90 days according to the data retention policy [3].",
+          "score": 2,
+          "ttft_ms": 3359.1,
+          "total_ms": 4189.7,
+          "tokens_per_second": 22.88,
+          "output_tokens": 19
+        },
+        {
+          "id": "retention-encryption",
+          "question": "Which encryption is used for data at rest?",
+          "answer": "AES-256 is used for encrypting data at rest [1].",
+          "score": 2,
+          "ttft_ms": 3292.8,
+          "total_ms": 4075.7,
+          "tokens_per_second": 21.71,
+          "output_tokens": 17
+        },
+        {
+          "id": "research-retention",
+          "question": "What capacity did the cells retain after 2000 cycles at a 1C charge rate?",
+          "answer": "The cells retained 92% of their initial capacity after 2000 cycles at a 1C charge rate and 25\u00b0C ambient temperature. [3]",
+          "score": 2,
+          "ttft_ms": 3307.9,
+          "total_ms": 5287.9,
+          "tokens_per_second": 18.69,
+          "output_tokens": 37
+        },
+        {
+          "id": "research-energy",
+          "question": "What is the specific energy of the tested cells?",
+          "answer": "The specific energy of the tested LFP cells is 165 Wh/kg [2].",
+          "score": 2,
+          "ttft_ms": 3451.2,
+          "total_ms": 4300.8,
+          "tokens_per_second": 23.54,
+          "output_tokens": 20
+        }
+      ]
+    },
+    {
+      "model": "mistral:7b-instruct-q4_K_M",
+      "vram_mb": 4364.0,
+      "runtime_ram_mb": 1086.0,
+      "avg_ttft_ms": 3469.2,
+      "avg_total_ms": 5344.9,
+      "avg_tokens_per_second": 22.12,
+      "avg_score": 1.57,
+      "score_percent": 78.6,
+      "answers": [
+        {
+          "id": "lease-notice",
+          "question": "How much notice must be given to terminate the lease?",
+          "answer": "To terminate the lease, either party must give sixty (60) days' written notice to the other party.",
+          "score": 2,
+          "ttft_ms": 3628.1,
+          "total_ms": 4790.0,
+          "tokens_per_second": 21.52,
+          "output_tokens": 25
+        },
+        {
+          "id": "lease-rent",
+          "question": "What is the monthly rent and when is it due?",
+          "answer": "The monthly rent for the residential unit located at 118 Maple Court, Unit 4B is 1,450 USD. It is due on the first day of each calendar month.",
+          "score": 2,
+          "ttft_ms": 3513.3,
+          "total_ms": 5432.8,
+          "tokens_per_second": 22.4,
+          "output_tokens": 43
+        },
+        {
+          "id": "lease-deposit",
+          "question": "How large is the security deposit?",
+          "answer": "The security deposit is equal to two (2) months' rent.",
+          "score": 2,
+          "ttft_ms": 3419.3,
+          "total_ms": 3999.4,
+          "tokens_per_second": 25.86,
+          "output_tokens": 15
+        },
+        {
+          "id": "lease-pets",
+          "question": "Are pets allowed, how many, and what does keeping one cost?",
+          "answer": "I could not find this in your documents.",
+          "score": 0,
+          "ttft_ms": 3336.2,
+          "total_ms": 3787.5,
+          "tokens_per_second": 22.16,
+          "output_tokens": 10
+        },
+        {
+          "id": "manual-temperature",
+          "question": "What is the operating temperature range of the thermostat?",
+          "answer": "The operating temperature range of the AeroTherm T7 Smart Thermostat is 0 C to 45 C (32 F to 113 F).",
+          "score": 2,
+          "ttft_ms": 3534.6,
+          "total_ms": 5420.4,
+          "tokens_per_second": 20.68,
+          "output_tokens": 39
+        },
+        {
+          "id": "manual-wifi",
+          "question": "Which Wi-Fi bands does the thermostat support?",
+          "answer": "The AeroTherm T7 Smart Thermostat supports Wi-Fi on the 2.4 GHz band only, and it does not support the 5 GHz band.",
+          "score": 2,
+          "ttft_ms": 3489.2,
+          "total_ms": 5415.6,
+          "tokens_per_second": 21.28,
+          "output_tokens": 41
+        },
+        {
+          "id": "manual-reset",
+          "question": "How do I perform a factory reset on the thermostat?",
+          "answer": "To perform a factory reset on the thermostat, press and hold the Menu button for ten (10) seconds until the screen turns red, then confirm with Reset. A factory reset erases the schedule, Wi-Fi credentials, and paired accounts. It does not affect the installed firmware version.",
+          "score": 2,
+          "ttft_ms": 3362.8,
+          "total_ms": 6314.2,
+          "tokens_per_second": 21.69,
+          "output_tokens": 64
+        },
+        {
+          "id": "manual-warranty",
+          "question": "How long is the warranty on the thermostat?",
+          "answer": "The warranty on the T7 thermostat is three (3) years, covering defects in materials and workmanship.",
+          "score": 2,
+          "ttft_ms": 3534.7,
+          "total_ms": 4654.1,
+          "tokens_per_second": 24.12,
+          "output_tokens": 27
+        },
+        {
+          "id": "leave-vacation",
+          "question": "How many annual leave days are granted, and how many can be carried over?",
+          "answer": "The number of annual leave days granted is not specified in the provided context. However, it does mention that permanent employees are granted 25 working days of paid annual leave per calendar year, and that entitlement accrues monthly at a rate of 2.08 days and is available from the first day of employment.\n\nThe number of annual leave days that can be carried over is also not specified in the provided context. However, it does mention that up to 5 unused days may be carried over into the following year, and that these carried-over days expire on March 31; days that remain unused after that date are forfeited and are not paid out, except where local law requires otherwise.",
+          "score": 2,
+          "ttft_ms": 3461.0,
+          "total_ms": 10479.3,
+          "tokens_per_second": 21.52,
+          "output_tokens": 151
+        },
+        {
+          "id": "leave-parental",
+          "question": "How long is parental leave for the primary caregiver?",
+          "answer": "The primary caregiver is entitled to 16 weeks of fully paid leave, which may begin up to 4 weeks before the expected date of birth or placement.",
+          "score": 2,
+          "ttft_ms": 3525.1,
+          "total_ms": 4942.1,
+          "tokens_per_second": 24.7,
+          "output_tokens": 35
+        },
+        {
+          "id": "retention-logs",
+          "question": "How long are application logs kept?",
+          "answer": "According to the document \"data-retention-policy.txt\", application logs are kept for 90 days.",
+          "score": 2,
+          "ttft_ms": 3346.9,
+          "total_ms": 4808.7,
+          "tokens_per_second": 18.47,
+          "output_tokens": 27
+        },
+        {
+          "id": "retention-encryption",
+          "question": "Which encryption is used for data at rest?",
+          "answer": "I could not find this in your documents.",
+          "score": 0,
+          "ttft_ms": 3517.7,
+          "total_ms": 4090.9,
+          "tokens_per_second": 19.19,
+          "output_tokens": 11
+        },
+        {
+          "id": "research-retention",
+          "question": "What capacity did the cells retain after 2000 cycles at a 1C charge rate?",
+          "answer": "I could not find this in your documents. The question asks about the capacity retention of the cells after 2000 cycles, but the document only mentions the capacity retention after 2000 full cycles at a 1C charge rate and 25 C ambient temperature.",
+          "score": 0,
+          "ttft_ms": 3552.1,
+          "total_ms": 6683.5,
+          "tokens_per_second": 20.44,
+          "output_tokens": 64
+        },
+        {
+          "id": "research-energy",
+          "question": "What is the specific energy of the tested cells?",
+          "answer": "The specific energy of the tested cells is 165 Wh/kg.",
+          "score": 2,
+          "ttft_ms": 3347.2,
+          "total_ms": 4010.5,
+          "tokens_per_second": 25.63,
+          "output_tokens": 17
+        }
+      ]
+    }
+  ]
+}

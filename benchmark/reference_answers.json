@@ -1,0 +1,58 @@
+{
+  "lease-notice": {
+    "answer": "Sixty days written notice from either party.",
+    "facts": [["60", "sixty"], ["day"]]
+  },
+  "lease-rent": {
+    "answer": "1,450 USD per month, payable in advance on the first day of each month.",
+    "facts": [["1,450", "1450"], ["first day", "1st", "first of"]]
+  },
+  "lease-deposit": {
+    "answer": "Two months' rent, paid before taking possession.",
+    "facts": [["two", "2"], ["month"]]
+  },
+  "lease-pets": {
+    "answer": "Yes, with written consent: 300 USD non-refundable per animal, at most two animals.",
+    "facts": [["300"], ["two", "2"]]
+  },
+  "manual-temperature": {
+    "answer": "0 C to 45 C (32 F to 113 F).",
+    "facts": [["0 c", "0c", "32 f", "32f"], ["45", "113"]]
+  },
+  "manual-wifi": {
+    "answer": "2.4 GHz only; the 5 GHz band is not supported.",
+    "facts": [["2.4"], ["ghz"]]
+  },
+  "manual-reset": {
+    "answer": "Hold the Menu button for ten seconds until the screen turns red, then confirm with Reset.",
+    "facts": [["menu"], ["10", "ten"], ["second"]]
+  },
+  "manual-warranty": {
+    "answer": "Three years from the date of purchase.",
+    "facts": [["3", "three"], ["year"]]
+  },
+  "leave-vacation": {
+    "answer": "25 days per year, of which up to 5 may be carried over until 31 March.",
+    "facts": [["25"], ["5", "five"]]
+  },
+  "leave-parental": {
+    "answer": "16 weeks of fully paid leave for the primary caregiver.",
+    "facts": [["16", "sixteen"], ["week"]]
+  },
+  "retention-logs": {
+    "answer": "Application logs are kept for 90 days.",
+    "facts": [["90", "ninety"], ["day"]]
+  },
+  "retention-encryption": {
+    "answer": "AES-256 for data at rest.",
+    "facts": [["aes"], ["256"]]
+  },
+  "research-retention": {
+    "answer": "92% of initial capacity after 2000 cycles at 1C and 25 C.",
+    "facts": [["92"], ["%", "percent"]]
+  },
+  "research-energy": {
+    "answer": "165 Wh/kg.",
+    "facts": [["165"], ["wh/kg", "wh per kg", "watt-hours"]]
+  }
+}

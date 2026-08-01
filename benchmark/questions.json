@@ -1,0 +1,16 @@
+[
+  {"id": "lease-notice", "question": "How much notice must be given to terminate the lease?"},
+  {"id": "lease-rent", "question": "What is the monthly rent and when is it due?"},
+  {"id": "lease-deposit", "question": "How large is the security deposit?"},
+  {"id": "lease-pets", "question": "Are pets allowed, how many, and what does keeping one cost?"},
+  {"id": "manual-temperature", "question": "What is the operating temperature range of the thermostat?"},
+  {"id": "manual-wifi", "question": "Which Wi-Fi bands does the thermostat support?"},
+  {"id": "manual-reset", "question": "How do I perform a factory reset on the thermostat?"},
+  {"id": "manual-warranty", "question": "How long is the warranty on the thermostat?"},
+  {"id": "leave-vacation", "question": "How many annual leave days are granted, and how many can be carried over?"},
+  {"id": "leave-parental", "question": "How long is parental leave for the primary caregiver?"},
+  {"id": "retention-logs", "question": "How long are application logs kept?"},
+  {"id": "retention-encryption", "question": "Which encryption is used for data at rest?"},
+  {"id": "research-retention", "question": "What capacity did the cells retain after 2000 cycles at a 1C charge rate?"},
+  {"id": "research-energy", "question": "What is the specific energy of the tested cells?"}
+]
