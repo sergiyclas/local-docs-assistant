@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Docs Assistant</title>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark">🔒</span>
+      <div>
+        <h1>Local Docs Assistant</h1>
+        <p>Your documents, your machine, your model</p>
+      </div>
+    </div>
+    <label class="model-picker">
+      <span>Model</span>
+      <select id="model"></select>
+    </label>
+  </header>
+
+  <div class="workspace">
+    <aside class="library">
+      <div class="library-head">
+        <h2>Documents</h2>
+        <button id="delete-all" class="ghost-btn" title="Remove every indexed document">Delete all</button>
+      </div>
+
+      <label class="upload" id="dropzone">
+        <input id="file" type="file" accept=".pdf,.md,.txt" hidden>
+        <span class="upload-icon">＋</span>
+        <span class="upload-title">Add a document</span>
+        <span class="upload-hint">PDF, Markdown or plain text</span>
+      </label>
+
+      <div id="upload-status" class="upload-status" hidden></div>
+      <ul id="documents" class="document-list"></ul>
+    </aside>
+
+    <main class="chat">
+      <div id="conversation" class="conversation">
+        <div class="empty-state" id="empty-state">
+          <p class="empty-title">Upload a document, then ask anything about it.</p>
+          <div class="suggestions">
+            <button class="chip">How long is the notice period for ending the lease?</button>
+            <button class="chip">What temperature range is the device rated for?</button>
+            <button class="chip">How many vacation days does the policy grant?</button>
+          </div>
+        </div>
+      </div>
+
+      <form id="chat-form" class="composer" autocomplete="off">
+        <input id="prompt" type="text" placeholder="Ask a question about your documents…" required>
+        <button id="send" type="submit">Ask</button>
+      </form>
+    </main>
+  </div>
+
+  <footer class="privacy-bar">
+    <span class="privacy-dot" id="privacy-dot"></span>
+    <span>External requests: <b id="external-count">0</b></span>
+    <span class="privacy-sep">·</span>
+    <span>Local requests: <b id="local-count">0</b></span>
+    <span class="privacy-sep">·</span>
+    <span class="privacy-note" id="privacy-note">every outbound socket of this process is counted</span>
+  </footer>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
