@@ -1,0 +1,46 @@
+services:
+  # Reachable from the app over the compose network only – it is not published to the host,
+  # so a locally installed Ollama can keep using port 11434.
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-models:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Pulls the two models the assistant needs, then exits. Runs once per volume.
+  ollama-init:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c", "ollama pull nomic-embed-text && ollama pull llama3.2:3b"]
+    restart: "no"
+
+  app:
+    build: .
+    ports:
+      - "8300:8300"
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      CHROMA_DIR: /app/data/chroma
+    volumes:
+      - chroma-data:/app/data
+    depends_on:
+      ollama-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8300/health').status==200 else 1)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+volumes:
+  ollama-models:
+  chroma-data:
