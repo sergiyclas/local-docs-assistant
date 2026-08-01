@@ -1,0 +1,69 @@
+DATA RETENTION AND DELETION POLICY
+Halden Systems - Revision 4 - Internal document
+Fictional company, prepared for demonstration purposes.
+
+
+1. PURPOSE
+
+This policy defines how long each category of data is kept, how it is deleted, and who is
+accountable for both. It applies to all production systems, backups and analytics stores
+operated by the company.
+
+
+2. RETENTION PERIODS
+
+Customer account records ........... 7 years after the account is closed
+Signed contracts and invoices ...... 10 years after the end of the contract
+Application logs ................... 90 days
+Security and audit logs ............ 12 months
+Database backups ................... 30 days, then permanently destroyed
+Analytics events (pseudonymised) ... 26 months
+Job applications (rejected) ........ 6 months after the decision
+Employee records ................... 7 years after the end of employment
+Support tickets .................... 3 years after the ticket is closed
+CCTV footage ....................... 14 days
+
+Data that reaches the end of its retention period is deleted by an automated job that runs
+nightly at 02:00 UTC. Deletion failures raise a page to the on-call engineer.
+
+
+3. DELETION REQUESTS
+
+A verified deletion request from a data subject is fulfilled within 30 calendar days. The
+request is acknowledged within 72 hours of receipt. Where a legal obligation requires the
+data to be kept, the requester is informed which categories were retained and on what legal
+basis.
+
+Deletion propagates to backups on the normal backup rotation. Because backups are retained
+for 30 days, data may persist in encrypted backups for up to 30 days after deletion from
+production. Restoring a backup triggers a replay of pending deletion requests.
+
+
+4. ENCRYPTION
+
+Data at rest is encrypted with AES-256. Data in transit is protected with TLS 1.3; TLS 1.2
+is accepted only for legacy integrations listed in Appendix B. Encryption keys are rotated
+every 12 months and are held in a managed key service separate from the data stores.
+
+
+5. ACCESS CONTROL
+
+Access to production data requires a named account, hardware multi-factor authentication and
+an approved access request that states the reason and the duration. Standing access is
+granted for a maximum of 90 days and must be re-approved after that period. All access to
+customer data is logged and the logs are reviewed monthly.
+
+
+6. THIRD PARTIES
+
+Processors are listed in the register of subprocessors and are bound by a data processing
+agreement that mirrors these retention periods. A processor that cannot meet them must be
+approved in writing by the Data Protection Officer before any data is transferred.
+
+
+7. ACCOUNTABILITY
+
+The Data Protection Officer owns this policy and reviews it annually. Engineering leads are
+accountable for implementing the retention periods in their own systems. Exceptions require
+written approval from the Data Protection Officer and are recorded in the exception register
+with an expiry date not longer than 12 months.
