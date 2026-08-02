@@ -116,6 +116,28 @@ def test_privacy_counter_stays_at_zero_during_normal_use(client):
     assert body["external_hosts"] == []
 
 
+def test_deleting_one_document_keeps_the_others(client):
+    upload(client, "lease.txt")
+    upload(client, "manual.txt", b"The device runs between 0 and 45 degrees.")
+
+    assert client.delete("/api/documents/lease.txt").status_code == 204
+    assert [document["filename"] for document in client.get("/api/documents").json()] == ["manual.txt"]
+
+
+def test_deleting_a_document_removes_it_from_retrieval(client):
+    upload(client)
+    client.delete("/api/documents/lease.txt")
+    body = client.post("/api/ask", json={"question": "notice period"}).json()
+
+    assert body["answer"] == NOT_FOUND_ANSWER
+
+
+def test_deleting_an_unknown_document_is_a_404(client):
+    upload(client)
+
+    assert client.delete("/api/documents/nothing-here.txt").status_code == 404
+
+
 def test_delete_all_empties_the_library(client):
     upload(client)
 

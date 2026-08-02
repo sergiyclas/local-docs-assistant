@@ -167,6 +167,9 @@ async function loadDocuments() {
     const item = document.createElement("li");
     item.className = "document";
 
+    const details = document.createElement("div");
+    details.className = "document-details";
+
     const name = document.createElement("div");
     name.className = "document-name";
     name.textContent = document_.filename;
@@ -176,9 +179,27 @@ async function loadDocuments() {
     const pages = document_.pages ? ` · ${document_.pages} pages` : "";
     meta.textContent = `${document_.chunks} chunks${pages}`;
 
-    item.append(name, meta);
+    const remove = document.createElement("button");
+    remove.className = "document-delete";
+    remove.title = `Remove ${document_.filename}`;
+    remove.textContent = "×";
+    remove.addEventListener("click", () => removeDocument(document_.filename));
+
+    details.append(name, meta);
+    item.append(details, remove);
     documentList.appendChild(item);
   }
+}
+
+async function removeDocument(filename) {
+  const response = await fetch(`/api/documents/${encodeURIComponent(filename)}`, { method: "DELETE" });
+  if (!response.ok) {
+    setUploadStatus(await detail(response), true);
+    return;
+  }
+  setUploadStatus(`${filename} removed`);
+  await loadDocuments();
+  refreshPrivacy();
 }
 
 function setUploadStatus(text, isError = false) {
