@@ -1,6 +1,8 @@
 from app.llm.ollama import ChatResult
 from app.rag.prompt import NOT_FOUND_ANSWER
 
+DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+
 LEASE_NOTE = (
     "The notice period is sixty days.\n\n"
     "The security deposit equals two months rent.\n\n"
@@ -40,9 +42,19 @@ def test_uploading_the_same_content_twice_does_not_duplicate_chunks(client):
 
 
 def test_unsupported_file_type_is_rejected(client):
-    response = client.post("/api/documents", files={"file": ("report.docx", b"body", "application/octet-stream")})
+    response = client.post("/api/documents", files={"file": ("report.rtf", b"body", "application/octet-stream")})
 
     assert response.status_code == 415
+
+
+def test_word_documents_are_accepted(client):
+    from tests.test_parsers import docx_bytes
+
+    data = docx_bytes(["The notice period is sixty days."])
+    response = client.post("/api/documents", files={"file": ("lease.docx", data, DOCX_MIME)})
+
+    assert response.status_code == 200
+    assert response.json()["chunks"] == 1
 
 
 def test_empty_file_is_rejected(client):

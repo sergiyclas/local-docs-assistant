@@ -26,5 +26,5 @@ TOP_K = int(os.getenv("TOP_K", "5"))
 # Chunks further away than this cosine distance are treated as unrelated to the question.
 MAX_DISTANCE = float(os.getenv("MAX_DISTANCE", "0.62"))
 
-SUPPORTED_EXTENSIONS = {".pdf", ".md", ".txt"}
+SUPPORTED_EXTENSIONS = {".pdf", ".docx", ".md", ".txt"}
 MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_BYTES", str(20 * 1024 * 1024)))
