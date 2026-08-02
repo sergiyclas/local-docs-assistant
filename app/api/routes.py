@@ -55,6 +55,12 @@ async def delete_documents() -> None:
     store.delete_all()
 
 
+@router.delete("/documents/{filename}", status_code=204)
+async def delete_document(filename: str) -> None:
+    if not store.delete_document(filename):
+        raise HTTPException(status_code=404, detail=f"No indexed document named {filename}")
+
+
 @router.get("/models", response_model=ModelsResponse)
 async def list_models() -> ModelsResponse:
     try:
