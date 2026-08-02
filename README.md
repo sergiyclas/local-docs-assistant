@@ -49,9 +49,9 @@ privacy claim is something you can watch instead of something you have to believ
 
 ![Demo](docs/demo.gif)
 
-*Indexing five documents locally, asking questions that are answered from a specific page,
-switching the local model, and a refusal for a question the documents do not cover – with the
-external request counter still at zero.*
+*Indexing six documents locally, answers streamed token by token and cited down to the page,
+switching the local model, a refusal for a question the documents do not cover, and removing a
+document again – with the external request counter still at zero.*
 
 **[▶ Watch the full video](docs/demo.mp4)**
 
@@ -72,42 +72,52 @@ reports how many chunks and pages it produced
 
 ![First document indexed](docs/02-first-document-indexed.png)
 
-**The library** – five documents of three different formats, all searchable together
+**The library** – six documents of four different formats, all searchable together
 
 ![Library](docs/03-library.png)
 
-**Answer with page citations** – the answer is followed by the chunks it was built from, each
-labelled with its file and page number
+**An answer being streamed** – the text is captured mid-generation; tokens arrive one server-sent
+event at a time instead of appearing all at once
 
-![Answer with page sources](docs/04-answer-with-page-sources.png)
+![Streaming answer](docs/04-streaming-answer.png)
 
-**A different document, a different source** – an error code from the device manual, with the
-sources pointing at the manual instead of the lease
+**Answer with page citations** – once the answer is complete, the chunks it was built from
+follow, each labelled with its file and page number
 
-![Answer from the manual](docs/05-answer-from-the-manual.png)
+![Answer with page sources](docs/05-answer-with-page-sources.png)
+
+**A Word document answers the next question** – incident reporting times come out of the .docx
+questionnaire, with its own paragraphs cited
+
+![Answer from the Word file](docs/06-answer-from-the-word-file.png)
 
 **Model picker** – every chat model installed in the local Ollama runtime, switchable per
 question
 
-![Model picker](docs/06-model-picker.png)
+![Model picker](docs/07-model-picker.png)
 
 **Answer from the second model** – the same library, a different local model
 
-![Second model answer](docs/07-second-model-answer.png)
+![Second model answer](docs/08-second-model-answer.png)
 
 **Honest refusal** – a question the documents do not answer returns a refusal and no sources,
 instead of a fluent guess
 
-![Refusal](docs/08-refusal.png)
+![Refusal](docs/09-refusal.png)
+
+**Removing one document** – the library is not all-or-nothing; a single file can be dropped
+from the index
+
+![Document removed](docs/10-document-removed.png)
 
 **Privacy counter** – after uploads, embeddings and generation, the external request count is
 still zero
 
-![Privacy counter](docs/09-privacy-counter.png)
+![Privacy counter](docs/11-privacy-counter.png)
 
 **API documentation** – the endpoints behind the interface
 
-![API overview](docs/10-api-overview.png)
+![API overview](docs/12-api-overview.png)
 
 </details>
 
