@@ -31,11 +31,12 @@ privacy claim is something you can watch instead of something you have to believ
 ![Chroma](https://img.shields.io/badge/Chroma-vector%20store-FF6F00?logo=chromatic&logoColor=white)
 ![Llama](https://img.shields.io/badge/Llama%203.2-3B-0866FF?logo=meta&logoColor=white)
 ![pypdf](https://img.shields.io/badge/pypdf-PDF%20parsing-CB3837)
+![python-docx](https://img.shields.io/badge/python--docx-Word%20parsing-2B579A)
 
 **Infrastructure**<br>
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
-![Pytest](https://img.shields.io/badge/pytest-63%20tests-0A9EDC?logo=pytest&logoColor=white)
+![Pytest](https://img.shields.io/badge/pytest-67%20tests-0A9EDC?logo=pytest&logoColor=white)
 ![Ruff](https://img.shields.io/badge/Ruff-linted-D7FF64?logo=ruff&logoColor=black)
 
 </div>
@@ -262,8 +263,8 @@ flowchart LR
 
 **How a request flows**
 
-1. An uploaded file is parsed – PDFs page by page with `pypdf`, Markdown and text as one
-   block – and split into chunks of at most 900 characters with a 150-character overlap, on
+1. An uploaded file is parsed – PDFs page by page with `pypdf`, Word documents with
+   `python-docx` (paragraphs and table cells), Markdown and text as one block – and split into chunks of at most 900 characters with a 150-character overlap, on
    paragraph and sentence borders.
 2. Chunks are embedded in batches by `nomic-embed-text` and stored in a persistent Chroma
    collection together with their file name and page number. The chunk ids derive from the
@@ -277,15 +278,15 @@ flowchart LR
 
 ```
 app/
-├── ingest/      PDF, Markdown and text parsing, chunking, the ingest pipeline
+├── ingest/      PDF, Word, Markdown and text parsing, chunking, the ingest pipeline
 ├── rag/         embedding client, Chroma store, retrieval, prompt building
 ├── llm/         Ollama chat client with token timing, installed model list
 ├── api/         FastAPI routes and schemas
 └── privacy.py   process-wide outbound connection monitor
 static/          interface (vanilla HTML/CSS/JS, no build step)
 benchmark/       questions, reference answers, runner, deterministic scoring, charts
-demo_data/       five sample documents in three formats
-tests/           63 tests, no GPU and no network required
+demo_data/       six sample documents in four formats
+tests/           67 tests, no GPU and no network required
 ```
 
 ---
@@ -294,7 +295,7 @@ tests/           63 tests, no GPU and no network required
 
 | Method | Endpoint | Description |
 |:---|:---|:---|
-| `POST` | `/api/documents` | Upload and index a PDF, Markdown or text file (`file` form field) |
+| `POST` | `/api/documents` | Upload and index a PDF, Word, Markdown or text file (`file` form field) |
 | `GET` | `/api/documents` | List the indexed documents with their chunk and page counts |
 | `DELETE` | `/api/documents` | Delete every indexed document |
 | `DELETE` | `/api/documents/{filename}` | Delete one document by name |
@@ -349,7 +350,7 @@ curl -X POST http://localhost:8300/api/ask \
 
 ```bash
 pip install pytest ruff
-pytest          # 63 tests
+pytest          # 67 tests
 ruff check .
 ```
 
@@ -364,7 +365,7 @@ its own facts.
 
 ## 🗺 Roadmap
 
-- DOCX and HTML ingestion
+- HTML ingestion
 - Hybrid search with a keyword pass and a reranking step
 
 ---
