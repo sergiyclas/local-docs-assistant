@@ -35,7 +35,7 @@ privacy claim is something you can watch instead of something you have to believ
 **Infrastructure**<br>
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
-![Pytest](https://img.shields.io/badge/pytest-54%20tests-0A9EDC?logo=pytest&logoColor=white)
+![Pytest](https://img.shields.io/badge/pytest-63%20tests-0A9EDC?logo=pytest&logoColor=white)
 ![Ruff](https://img.shields.io/badge/Ruff-linted-D7FF64?logo=ruff&logoColor=black)
 
 </div>
@@ -174,6 +174,14 @@ the API. Sample documents to try are in [`demo_data/`](demo_data).
 - When the model itself refuses, the sources are suppressed as well – listing chunks that
   were not used would misrepresent where the answer came from
 
+### ⌨️ Answers as they are generated
+
+- `/api/ask/stream` sends the answer as server-sent events, so the text appears token by
+  token instead of after a wait
+- The sources arrive in the final event, not the first: until the answer is finished there is
+  no way to tell whether the model used the retrieved chunks or refused them
+- `/api/ask` still returns the whole answer in one response for scripted use
+
 ### 🔄 Any local model, per question
 
 - The model dropdown is filled from the Ollama runtime, so anything installed shows up
@@ -277,7 +285,7 @@ app/
 static/          interface (vanilla HTML/CSS/JS, no build step)
 benchmark/       questions, reference answers, runner, deterministic scoring, charts
 demo_data/       five sample documents in three formats
-tests/           54 tests, no GPU and no network required
+tests/           63 tests, no GPU and no network required
 ```
 
 ---
@@ -289,7 +297,9 @@ tests/           54 tests, no GPU and no network required
 | `POST` | `/api/documents` | Upload and index a PDF, Markdown or text file (`file` form field) |
 | `GET` | `/api/documents` | List the indexed documents with their chunk and page counts |
 | `DELETE` | `/api/documents` | Delete every indexed document |
+| `DELETE` | `/api/documents/{filename}` | Delete one document by name |
 | `POST` | `/api/ask` | Ask a question. Body: `question`, optional `model`. Returns the answer and its sources |
+| `POST` | `/api/ask/stream` | The same question as server-sent events: `token` per chunk, then `done` with the sources |
 | `GET` | `/api/models` | Chat models installed in the local Ollama runtime |
 | `GET` | `/api/privacy` | Outbound connection counters for the process |
 | `GET` | `/health` | Health probe with the Ollama connection status |
@@ -339,7 +349,7 @@ curl -X POST http://localhost:8300/api/ask \
 
 ```bash
 pip install pytest ruff
-pytest          # 54 tests
+pytest          # 63 tests
 ruff check .
 ```
 
@@ -354,10 +364,8 @@ its own facts.
 
 ## 🗺 Roadmap
 
-- Streaming answers over SSE instead of one response at the end
 - DOCX and HTML ingestion
 - Hybrid search with a keyword pass and a reranking step
-- Per-document deletion, not just clearing the whole library
 
 ---
 

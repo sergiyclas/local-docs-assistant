@@ -1,5 +1,6 @@
 import json
 import time
+from collections.abc import Iterator
 from dataclasses import dataclass
 
 import httpx
@@ -11,6 +12,13 @@ _TIMEOUT = httpx.Timeout(300.0, connect=5.0)
 
 class OllamaError(RuntimeError):
     pass
+
+
+@dataclass
+class StreamChunk:
+    text: str
+    done: bool
+    output_tokens: int = 0
 
 
 @dataclass
@@ -47,19 +55,14 @@ def is_available() -> bool:
     return True
 
 
-def chat(model: str, system: str, user: str, temperature: float = 0.1) -> ChatResult:
-    """Stream a chat completion so that time to first token is measured, not estimated."""
+def stream_chat(model: str, system: str, user: str, temperature: float = 0.1) -> Iterator[StreamChunk]:
+    """Yield the answer token by token, then one final chunk carrying the token count."""
     payload = {
         "model": model,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         "stream": True,
         "options": {"temperature": temperature},
     }
-
-    started = time.perf_counter()
-    ttft: float | None = None
-    parts: list[str] = []
-    output_tokens = 0
 
     try:
         with httpx.stream("POST", f"{OLLAMA_URL}/api/chat", json=payload, timeout=_TIMEOUT) as response:
@@ -71,13 +74,27 @@ def chat(model: str, system: str, user: str, temperature: float = 0.1) -> ChatRe
                 if error := event.get("error"):
                     raise OllamaError(f"Ollama returned an error: {error}")
                 content = event.get("message", {}).get("content", "")
-                if content and ttft is None:
-                    ttft = time.perf_counter() - started
-                parts.append(content)
                 if event.get("done"):
-                    output_tokens = event.get("eval_count", 0)
+                    yield StreamChunk(text=content, done=True, output_tokens=event.get("eval_count", 0))
+                    return
+                yield StreamChunk(text=content, done=False)
     except httpx.HTTPError as exc:
         raise OllamaError(f"Ollama chat request failed: {exc}") from exc
+
+
+def chat(model: str, system: str, user: str, temperature: float = 0.1) -> ChatResult:
+    """Collect a streamed completion so that time to first token is measured, not estimated."""
+    started = time.perf_counter()
+    ttft: float | None = None
+    parts: list[str] = []
+    output_tokens = 0
+
+    for chunk in stream_chat(model, system, user, temperature):
+        if chunk.text and ttft is None:
+            ttft = time.perf_counter() - started
+        parts.append(chunk.text)
+        if chunk.done:
+            output_tokens = chunk.output_tokens
 
     total = time.perf_counter() - started
     return ChatResult(
