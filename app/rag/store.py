@@ -93,5 +93,14 @@ def list_documents() -> list[IndexedDocument]:
     return [IndexedDocument(filename=name, chunks=counts[name], pages=len(by_file[name])) for name in sorted(counts)]
 
 
+def delete_document(filename: str) -> int:
+    """Remove every chunk of one document. Returns how many chunks were deleted."""
+    collection = _collection()
+    ids = collection.get(where={"filename": filename})["ids"]
+    if ids:
+        collection.delete(ids=ids)
+    return len(ids)
+
+
 def delete_all() -> None:
     _get_client().delete_collection(COLLECTION_NAME)

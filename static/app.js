@@ -101,28 +101,69 @@ async function detail(response) {
   }
 }
 
+/** Split a raw SSE stream into {event, data} objects as the bytes arrive. */
+async function* readEvents(response) {
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+
+    let boundary;
+    while ((boundary = buffer.indexOf("\n\n")) !== -1) {
+      const block = buffer.slice(0, boundary);
+      buffer = buffer.slice(boundary + 2);
+
+      const event = { name: "message", data: "" };
+      for (const line of block.split("\n")) {
+        if (line.startsWith("event: ")) event.name = line.slice(7);
+        else if (line.startsWith("data: ")) event.data += line.slice(6);
+      }
+      if (event.data) yield { name: event.name, data: JSON.parse(event.data) };
+    }
+  }
+}
+
 async function ask(question) {
   addMessage("user", question);
   const typing = showTyping();
   sendButton.disabled = true;
 
+  let msg = null;
+  let bubble = null;
+
   try {
-    const response = await fetch("/api/ask", {
+    const response = await fetch("/api/ask/stream", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question, model: modelSelect.value || null }),
     });
     if (!response.ok) throw new Error(await detail(response));
 
-    const data = await response.json();
-    typing.remove();
+    for await (const event of readEvents(response)) {
+      if (event.name === "error") throw new Error(event.data.detail);
 
-    const msg = addMessage("bot", data.answer);
-    addSources(msg, data.sources, `${data.model} · ${(data.elapsed_ms / 1000).toFixed(1)} s`);
+      if (event.name === "token") {
+        if (!msg) {
+          typing.remove();
+          msg = addMessage("bot", "");
+          bubble = msg.querySelector(".bubble");
+        }
+        bubble.textContent += event.data.text;
+        conversation.scrollTop = conversation.scrollHeight;
+      }
+
+      if (event.name === "done" && msg) {
+        addSources(msg, event.data.sources, `${event.data.model} · ${(event.data.elapsed_ms / 1000).toFixed(1)} s`);
+      }
+    }
   } catch (err) {
-    typing.remove();
     showError(err.message);
   } finally {
+    if (!msg) typing.remove();
     sendButton.disabled = false;
     promptInput.focus();
     refreshPrivacy();
@@ -167,6 +208,9 @@ async function loadDocuments() {
     const item = document.createElement("li");
     item.className = "document";
 
+    const details = document.createElement("div");
+    details.className = "document-details";
+
     const name = document.createElement("div");
     name.className = "document-name";
     name.textContent = document_.filename;
@@ -176,9 +220,27 @@ async function loadDocuments() {
     const pages = document_.pages ? ` · ${document_.pages} pages` : "";
     meta.textContent = `${document_.chunks} chunks${pages}`;
 
-    item.append(name, meta);
+    const remove = document.createElement("button");
+    remove.className = "document-delete";
+    remove.title = `Remove ${document_.filename}`;
+    remove.textContent = "×";
+    remove.addEventListener("click", () => removeDocument(document_.filename));
+
+    details.append(name, meta);
+    item.append(details, remove);
     documentList.appendChild(item);
   }
+}
+
+async function removeDocument(filename) {
+  const response = await fetch(`/api/documents/${encodeURIComponent(filename)}`, { method: "DELETE" });
+  if (!response.ok) {
+    setUploadStatus(await detail(response), true);
+    return;
+  }
+  setUploadStatus(`${filename} removed`);
+  await loadDocuments();
+  refreshPrivacy();
 }
 
 function setUploadStatus(text, isError = false) {

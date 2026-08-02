@@ -31,11 +31,12 @@ privacy claim is something you can watch instead of something you have to believ
 ![Chroma](https://img.shields.io/badge/Chroma-vector%20store-FF6F00?logo=chromatic&logoColor=white)
 ![Llama](https://img.shields.io/badge/Llama%203.2-3B-0866FF?logo=meta&logoColor=white)
 ![pypdf](https://img.shields.io/badge/pypdf-PDF%20parsing-CB3837)
+![python-docx](https://img.shields.io/badge/python--docx-Word%20parsing-2B579A)
 
 **Infrastructure**<br>
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
-![Pytest](https://img.shields.io/badge/pytest-54%20tests-0A9EDC?logo=pytest&logoColor=white)
+![Pytest](https://img.shields.io/badge/pytest-67%20tests-0A9EDC?logo=pytest&logoColor=white)
 ![Ruff](https://img.shields.io/badge/Ruff-linted-D7FF64?logo=ruff&logoColor=black)
 
 </div>
@@ -48,9 +49,9 @@ privacy claim is something you can watch instead of something you have to believ
 
 ![Demo](docs/demo.gif)
 
-*Indexing five documents locally, asking questions that are answered from a specific page,
-switching the local model, and a refusal for a question the documents do not cover – with the
-external request counter still at zero.*
+*Indexing six documents locally, answers streamed token by token and cited down to the page,
+switching the local model, a refusal for a question the documents do not cover, and removing a
+document again – with the external request counter still at zero.*
 
 **[▶ Watch the full video](docs/demo.mp4)**
 
@@ -71,42 +72,52 @@ reports how many chunks and pages it produced
 
 ![First document indexed](docs/02-first-document-indexed.png)
 
-**The library** – five documents of three different formats, all searchable together
+**The library** – six documents of four different formats, all searchable together
 
 ![Library](docs/03-library.png)
 
-**Answer with page citations** – the answer is followed by the chunks it was built from, each
-labelled with its file and page number
+**An answer being streamed** – the text is captured mid-generation; tokens arrive one server-sent
+event at a time instead of appearing all at once
 
-![Answer with page sources](docs/04-answer-with-page-sources.png)
+![Streaming answer](docs/04-streaming-answer.png)
 
-**A different document, a different source** – an error code from the device manual, with the
-sources pointing at the manual instead of the lease
+**Answer with page citations** – once the answer is complete, the chunks it was built from
+follow, each labelled with its file and page number
 
-![Answer from the manual](docs/05-answer-from-the-manual.png)
+![Answer with page sources](docs/05-answer-with-page-sources.png)
+
+**A Word document answers the next question** – incident reporting times come out of the .docx
+questionnaire, with its own paragraphs cited
+
+![Answer from the Word file](docs/06-answer-from-the-word-file.png)
 
 **Model picker** – every chat model installed in the local Ollama runtime, switchable per
 question
 
-![Model picker](docs/06-model-picker.png)
+![Model picker](docs/07-model-picker.png)
 
 **Answer from the second model** – the same library, a different local model
 
-![Second model answer](docs/07-second-model-answer.png)
+![Second model answer](docs/08-second-model-answer.png)
 
 **Honest refusal** – a question the documents do not answer returns a refusal and no sources,
 instead of a fluent guess
 
-![Refusal](docs/08-refusal.png)
+![Refusal](docs/09-refusal.png)
+
+**Removing one document** – the library is not all-or-nothing; a single file can be dropped
+from the index
+
+![Document removed](docs/10-document-removed.png)
 
 **Privacy counter** – after uploads, embeddings and generation, the external request count is
 still zero
 
-![Privacy counter](docs/09-privacy-counter.png)
+![Privacy counter](docs/11-privacy-counter.png)
 
 **API documentation** – the endpoints behind the interface
 
-![API overview](docs/10-api-overview.png)
+![API overview](docs/12-api-overview.png)
 
 </details>
 
@@ -173,6 +184,14 @@ the API. Sample documents to try are in [`demo_data/`](demo_data).
 - If nothing survives, the question is refused without spending a single token on the model
 - When the model itself refuses, the sources are suppressed as well – listing chunks that
   were not used would misrepresent where the answer came from
+
+### ⌨️ Answers as they are generated
+
+- `/api/ask/stream` sends the answer as server-sent events, so the text appears token by
+  token instead of after a wait
+- The sources arrive in the final event, not the first: until the answer is finished there is
+  no way to tell whether the model used the retrieved chunks or refused them
+- `/api/ask` still returns the whole answer in one response for scripted use
 
 ### 🔄 Any local model, per question
 
@@ -254,8 +273,8 @@ flowchart LR
 
 **How a request flows**
 
-1. An uploaded file is parsed – PDFs page by page with `pypdf`, Markdown and text as one
-   block – and split into chunks of at most 900 characters with a 150-character overlap, on
+1. An uploaded file is parsed – PDFs page by page with `pypdf`, Word documents with
+   `python-docx` (paragraphs and table cells), Markdown and text as one block – and split into chunks of at most 900 characters with a 150-character overlap, on
    paragraph and sentence borders.
 2. Chunks are embedded in batches by `nomic-embed-text` and stored in a persistent Chroma
    collection together with their file name and page number. The chunk ids derive from the
@@ -269,15 +288,15 @@ flowchart LR
 
 ```
 app/
-├── ingest/      PDF, Markdown and text parsing, chunking, the ingest pipeline
+├── ingest/      PDF, Word, Markdown and text parsing, chunking, the ingest pipeline
 ├── rag/         embedding client, Chroma store, retrieval, prompt building
 ├── llm/         Ollama chat client with token timing, installed model list
 ├── api/         FastAPI routes and schemas
 └── privacy.py   process-wide outbound connection monitor
 static/          interface (vanilla HTML/CSS/JS, no build step)
 benchmark/       questions, reference answers, runner, deterministic scoring, charts
-demo_data/       five sample documents in three formats
-tests/           54 tests, no GPU and no network required
+demo_data/       six sample documents in four formats
+tests/           67 tests, no GPU and no network required
 ```
 
 ---
@@ -286,10 +305,12 @@ tests/           54 tests, no GPU and no network required
 
 | Method | Endpoint | Description |
 |:---|:---|:---|
-| `POST` | `/api/documents` | Upload and index a PDF, Markdown or text file (`file` form field) |
+| `POST` | `/api/documents` | Upload and index a PDF, Word, Markdown or text file (`file` form field) |
 | `GET` | `/api/documents` | List the indexed documents with their chunk and page counts |
 | `DELETE` | `/api/documents` | Delete every indexed document |
+| `DELETE` | `/api/documents/{filename}` | Delete one document by name |
 | `POST` | `/api/ask` | Ask a question. Body: `question`, optional `model`. Returns the answer and its sources |
+| `POST` | `/api/ask/stream` | The same question as server-sent events: `token` per chunk, then `done` with the sources |
 | `GET` | `/api/models` | Chat models installed in the local Ollama runtime |
 | `GET` | `/api/privacy` | Outbound connection counters for the process |
 | `GET` | `/health` | Health probe with the Ollama connection status |
@@ -339,7 +360,7 @@ curl -X POST http://localhost:8300/api/ask \
 
 ```bash
 pip install pytest ruff
-pytest          # 54 tests
+pytest          # 67 tests
 ruff check .
 ```
 
@@ -354,10 +375,8 @@ its own facts.
 
 ## 🗺 Roadmap
 
-- Streaming answers over SSE instead of one response at the end
-- DOCX and HTML ingestion
+- HTML ingestion
 - Hybrid search with a keyword pass and a reranking step
-- Per-document deletion, not just clearing the whole library
 
 ---
 
